@@ -658,6 +658,52 @@ union USymbolTradeMode {
 
 ---
 
+* **FPendingExpirationTime**
+> 设置委托超时时间，默认：1 天.
+
+> *函数原型*
+```
+FPendingExpirationTime(second);
+```
+> *说明*
+
+- 参数： 时间秒数 数值.
+- 返回值: 无.
+
+> 示例:
+
+```
+   second = 1 * 60 * 60;
+   ## 修改为一小时
+   FPendingExpirationTime(second);
+```
+
+
+---
+
+* **FSwapRate**
+> 隔夜拆借利率. 默认为:0
+
+> *函数原型*
+```
+FSwapRate(fee);
+```
+> *说明*
+
+- 参数： fee 数值.
+- 返回值: 无.
+
+> 示例:
+
+```
+    ## 万分之一
+   fee = 1 / 10000;
+   
+   FSwapRate(fee);
+```
+
+---
+
 * **FGmt**
 > 设置交易时间为 GMT.
 
@@ -1042,6 +1088,7 @@ FOrderLots(ticket);
 ```
     lots = FOrderLots(ticket);
 ```
+
 ---
 
 * **FOrderOpenPrice**
@@ -1102,6 +1149,27 @@ union UOOTType {
 ```
     b = UOOTType.oo_day;
     day_number = FOrderOpenTime(ticket, b);
+```
+
+
+---
+
+* **FOrderSwap**
+> 返回当前订单交易成交价
+
+> *函数原型*
+```
+FOrderSwap();
+```
+> *说明*
+
+- 参数： 无.
+- 返回值: 返回隔夜拆借利率， 数值.
+
+> 示例:
+
+```    
+    fee = FOrderSwap();
 ```
 
 
@@ -2709,7 +2777,7 @@ FVolumeAppend();
 > 示例:
 
 ```
-   
+```   
 
 ---
 
@@ -2923,7 +2991,7 @@ FExdiSplit(cfi_id);
 ---
 
 * **FCustomDataSize**
-> 获取自定义数据的数组大小
+> 获取自定义数据的单一数组中有多少数据
 
 > *函数原型*
 ```
@@ -2941,6 +3009,29 @@ FCustomDataSize(cfi_id, index);
     index = 0;
     size = FCustomDataSize(cficode, index);
     echo(size);
+```
+
+---
+
+* **FCustomDataNumber**
+> 记录当前是第N 组数据, 过往的数据会覆盖
+
+> *函数原型*
+```
+FCustomDataNumber(cfi_id, index);
+```
+> *说明*
+
+- 参数： cfi_id 数值.
+    - index 数值.
+- 返回值: 数值.
+
+> 示例:
+
+```
+    index = 0;
+    number = FCustomDataNumber(cficode, index);
+    echo(number);
 ```
 
 ---
@@ -2966,6 +3057,35 @@ FCustomDataGet(cfi_id, index, postion);
     postion = 1;
     value = FCustomDataGet(cficode, index, postion);
     echo(value);
+```
+
+
+---
+
+* **FCustomDataPush**
+> 修改自定义数据的数组的数值
+
+> *函数原型*
+```
+FCustomDataPush(cfi_id, index, postion,value);
+```
+> *说明*
+
+- 参数： cfi_id 数值.
+    - index 数值.
+    - postion 数值.
+    - value 数值.
+- 返回值: 无.
+
+> 示例:
+
+```
+    cficode = 0;
+    index = 0;
+    postion = 1;
+    value = 10;
+    FCustomDataPush(cficode, index, postion,value);
+    
 ```
 
 ---
@@ -3032,28 +3152,6 @@ FIsSuspended();
 
 ```
 
----
-
-* **FCustomDataNumber**
-> 获取自定义数据的更新的次数
-
-> *函数原型*
-```
-FCustomDataNumber(cfi_id, index);
-```
-> *说明*
-
-- 参数： cfi_id 数值.
-    - index 数值.
-- 返回值: 数值.
-
-> 示例:
-
-```
-    index = 0;
-    size = FCustomDataNumber(cficode, index);
-    echo(size);
-```
 
 ## 虚拟交易机器人
 

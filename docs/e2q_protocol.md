@@ -44,21 +44,21 @@ typedef struct SystemInitMessage SystemInitMessage;
 * 格式
 
 | Name         | Offset | Length | Value   | Notes                                   |
-| :------------- | -------- | -------- | --------- | ------------------------------------------ |
-| Message Type | 0      | 1      | 'E'     | Exit process                                |
+| :------------- | -------- | -------- | --------- | --------- |
+| Message Type | 0      | 1      | 'E'     | Exit process  |
 
 * C++ 类
 ```
 
 ```
 
-### SUSPEND 暂停交易
+### SUSPEND 暂停交易 RUN 可以交易
 
 * 格式
 
 | Name         | Offset | Length | Value   | Notes                                   |
-| :------------- | -------- | -------- | --------- | ------------------------------------------ |
-| Message Type | 0      | 1      | 'S'     | suspend order                                |
+| :------------- | -------- | -------- | --------- | ------------------------- |
+| Message Type | 0      | 1      | 'S'     | suspend order  , 'R' run order  |
 
 * C++ 类
 
@@ -301,7 +301,7 @@ class DealMatchMessage(BaseMessage):
 | :------------- | -------- | -------- | --------- | ------------------------------------------ |
 | Message Type | 0      | 1      |   'C'           | Custom process                                |
 | cficode      | 1      | 4      |   Integer       |  cfi code  |
-| index         | 5     | 2      |   Integer 16    | value deci                                |
+| index         | 5     | 2      |   Integer 16    | 可作数据索引                                |
 | size         | 7      | 2      |   Integer 16    | value deci                                |
 | type        | 9    | 1      |   Alpha         |   Integer 16 = '6' , Integer 32 = '2', Integer 64 = '4' | 
 | value          | 10      | 2,4,8 (...)      |   Integer 16,32,64    | data list                           |
