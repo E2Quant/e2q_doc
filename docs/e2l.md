@@ -1,5 +1,11 @@
 # E2L 语言
 
+## 关于 E2L 策略编程语言
+
+E2L 使用 C++ 开发的一种策略性语言，它基于 LLVM IR( *目前测试兼容 llvm-14, llvm-18*,llvm-20* ) 基本架构, [ FLEX 词汇分析器生成器](https://westes.github.io/flex/manual/index.html#SEC_Contents) 及 [ GNU BISON (YACC) 通用的解析器生成器 ](https://www.gnu.org/software/bison/) 作为语法分析. 主要功能是价格的计算, 即数学的运算为主的一种简单性的编程语言
+
+---
+
 运行思维图
 
 ![E2L mind map](images/tickrune2l.png "E2L")
@@ -7,6 +13,10 @@
 ## 可生成 Graph 索引图
 
 ![E2L dot map](images/dot.png "E2L")
+
+## 支持 LSP (Language Server Protocol) 服务
+
+![E2L dot map](images/e2lsp_for_vim.png "E2L")
 
 ## E2L 关键词
 
