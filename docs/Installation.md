@@ -27,8 +27,8 @@ BUG_REPORT_URL="https://bugs.debian.org/"
 
 ```
 sudo apt-get update
-sudo apt install build-essential cmake clang clangd clang-format \
-            clang-tidy clang-tools  zlib1g-dev zlib1g libzstd1 libzstd-dev bison flex
+sudo apt install build-essential cmake clang clangd clang-format libsqlite3-dev \
+            clang-tidy clang-tools  zlib1g-dev zlib1g libzstd1 libzstd-dev bison flex 
 ```
 
 > llvm 可能要作以下连接

@@ -255,6 +255,28 @@ FTopicLog(topic);
     topic="e2l-log";
     FTopicLog(topic);
 ```
+
+---
+
+* **FTopicProcess**
+> 设置 kfaka topic 主要是系统信号使用.
+
+> *函数原型*
+```
+FTopicProcess(topic);
+```
+> *说明*
+
+- 参数：topic 字符串.
+- 返回值: 无.
+
+> 示例:
+
+```
+    topic="e2l_process";
+    FTopicProcess(topic);
+```
+
 ---
 
 * **FTFrame**

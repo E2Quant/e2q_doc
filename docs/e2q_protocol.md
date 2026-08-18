@@ -375,6 +375,100 @@ struct E2LScriptLogMessage {
 typedef struct E2LScriptLogMessage E2LScriptLogMessage;
 ```
 
+### 系统信号数据
+
+* 格式
+
+| Name         | Offset | Length | Value     | Notes          |
+| :----------- | ------ | ------ | --------- | -------------- |
+| Message Type | 0      | 1      | 'P'       | Process Status |
+| kind         | 1      | 2      | Integer16 |  Status Kind   |
+| index        | 3      | 2      | Integer32 | index          |
+| Aligned      | 5      | 1      | Alpha     | aligned_t      |
+
+* python 类
+
+```python
+
+class MsgType:
+    INIT = b'I'
+    XDXR = b'X'
+    RUN = b'S'
+    SUSPEND = b'S'
+    TICK = b'T'
+    CUSTOM = b'C'
+    MARKETING = b'M'
+    EXIT = b'E'
+    LOG = b'L'
+    DEAL = b'D'
+    PROCESS = b'P'
+    
+class ProcessStatusKind:
+    """
+    系统信号
+    """
+    PRO_START = 0
+    OMS_INIT = 1
+    EA_INIT = 2
+    EA_RUN = 3
+    EA_CHANGING = 4
+    EA_CHANGED = 5
+    OMS_STOP = 6
+    PRO_STOP = 7
+
+
+class ProcessStatus(object):
+    """"""
+
+    def __init__(self):
+        """Constructor for ProcessStatus"""
+        self._data = None
+        self._mt = MsgType()
+        self._ps = ProcessStatusKind()
+        self._kind = self._ps.PRO_START
+        self._index = 0
+
+    def getData(self, data):
+        self._data = data
+
+    def toString(self, ps):
+        al = Aligned()
+        ps_kind = self._ps.PRO_START
+        if ps != ps_kind:
+            ps_kind = self._ps.PRO_STOP
+
+        msgtype = self._mt.PROCESS
+        data = struct.pack("!cHIc", msgtype, ps_kind, 0,
+                           al.PULL)
+
+        return data
+
+    def toClass(self):
+        """
+        I = uint32
+        H = uint16
+        """
+        data = {}
+
+        if len(self._data) < 8:
+            return None
+        idx = 0
+        m_Type = struct.unpack_from('!c', self._data, idx)
+        if m_Type[0] != self._mt.PROCESS:
+            print(m_Type)
+            return None
+        idx += 1
+
+        kind = struct.unpack_from('!H', self._data, idx)
+        idx += 2
+        data["kind"] = kind[0]
+
+        index = struct.unpack_from('!i', self._data, idx)
+        data["index"] = index[0]
+
+        return data
+
+```
 
 ## 行情报价API 
 
