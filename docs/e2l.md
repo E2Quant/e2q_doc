@@ -18,6 +18,10 @@ E2L 使用 C++ 开发的一种策略性语言，它基于 LLVM IR( *目前测试
 
 ![E2L dot map](images/e2lsp_for_vim.png "E2L")
 
+| Language | Code completion | Hover | Jump to def |Workspace symbols |  Find references|Diagnostics |
+| :--- | :---: | ---: | :--- | :---: | ---: | ---: |
+| e2lang | yes | no | yes | no |  yes | yes |
+
 ## E2L 关键词
 
 > 这是 E2L 中的保留字列表。因为它们为语言所用，故这些关键词不可用于重定义。
