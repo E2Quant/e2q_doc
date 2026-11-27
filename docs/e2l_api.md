@@ -2028,17 +2028,160 @@ FTicketSize( );
 
 > *函数原型*
 ```
-FArray( id, size );
+FArray( id, array_size );
 ```
 > *说明*
 
 - 参数： ID 数值, FStoreId 生成的 ID 或者 自定义的 ID
-    - size 数值，数组大小
+    - array_size 数值，数组大小
 - 返回值:  无.
+
+> array size 是时间数组中有多少数据填充了 <br>array length 是数组的实际长度 <br> 数据是从后面增加，如： index=4 是当前最新的值 , index=0 是最旧的值
+
+> array 是一个回环数组，当数据填充到最大之后，会从头再开始填充
+
+```
+index :   0   1    2    3      4  
+array : | 7 | 3 | -5 | 12 |  value | <-- FArrayAdd(id, value)
+```
+
+> 示例: <br> 初始化一个动态最大长度是 *3* 的数组,在未添加数据之前 size = 0, length = 3
+
+```
+_arr_size = 3;
+_ret_id = FStoreId();
+
+FArray(_ret_id, _arr_size );
+
+size = FArraySize(_ret_id);
+length = FArrayLength(_ret_id);
+    
+```
+
+> 通过添加数据进入
+
+```
+index :   0   
+array : | 7 | <-- FArrayAdd(id, value)
+```
+
+
+```
+FArrayAdd(_ret_id,  current_val);    
+# size = 1
+size = FArraySize(_ret_id);
+# length = 3
+length = FArrayLength(_ret_id);
+
+#--- 取最旧及最新值 ---
+
+# 最旧的值
+index = 0;
+value = FArrayGet(index); ##. value=7
+
+# 最新的值
+index = size - 1;
+value = FArrayGet(index); ##. value=7
+
+```
+
+> 添加第二个数据
+
+```
+index :   0    1
+array : | 7 |  3 |<-- FArrayAdd(id, value)
+```
+### 代码:
+
+```
+FArrayAdd(_ret_id,  current_val);    
+# size = 2
+size = FArraySize(_ret_id);
+# length = 3
+length = FArrayLength(_ret_id);
+
+#--- 取最旧及最新值 ---
+
+# 最旧的值
+index = 0;
+value = FArrayGet(index); ##. value = 7
+
+# 最新的值
+index = size - 1;
+value = FArrayGet(index); ##. value = 3
+
+```
+
+> 添加第三个数据
+
+```
+index :   0    1    2
+array : | 7 |  3 | -5 |<-- FArrayAdd(id, value)
+```
+
+### 代码:
+```
+FArrayAdd(_ret_id,  current_val);    
+# size = 3
+size = FArraySize(_ret_id);
+# length = 3
+length = FArrayLength(_ret_id);
+
+#--- 取最旧及最新值 ---
+
+# 最旧的值
+index = 0;
+value = FArrayGet(index); ##. value = 7
+
+# 最新的值
+index = size - 1;
+value = FArrayGet(index); ##. value = -5
+
+
+```
+
+> 添加第四个数据， 数组产生回环, 数组 0 是由 最新值填充，数据 3 将变成为 index = 0
+
+```
+index :   2     0    1
+array : | 12 |  3 | -5 |
+         /\
+         | 
+          -- FArrayAdd(id, value)
+```
+### 代码:
+
+```
+FArrayAdd(_ret_id,  current_val);    
+# size = 3
+size = FArraySize(_ret_id);
+# length = 3
+length = FArrayLength(_ret_id);
+
+#--- 取最旧及最新值 ---
+
+# 最旧的值
+index = 0;
+value = FArrayGet(index); ##. value = 3
+
+# 最新的值
+index = size - 1;
+value = FArrayGet(index); ##. value = 12
+
+```
+
+
+
+> 当使用 *FArrayFixed* 的时候， 长度 array length 会固定为 初始化的 size 
 
 > 示例:
 
 ```
+_arr_size = 20;
+_ret_id = FStoreId();
+
+FArray(_ret_id, _arr_size );
+FArrayFixed(_ret_id);
     
 ```
 
@@ -2524,6 +2667,84 @@ FFloor(value );
 
 ```
 ```
+
+---
+
+* **FLog**
+> 返回 value 的 log
+
+> *函数原型*
+```
+FLog(value );
+```
+> *说明*
+
+- 参数： value 数值.
+- 返回值: 数值.
+
+> 示例:
+
+```
+```
+
+---
+
+* **FLog2**
+> 返回 value 的 log2
+
+> *函数原型*
+```
+FLog2(value );
+```
+> *说明*
+
+- 参数： value 数值.
+- 返回值: 数值.
+
+> 示例:
+
+```
+```
+
+
+---
+
+* **FLog10**
+> 返回 value 的 log10
+
+> *函数原型*
+```
+FLog10(value );
+```
+> *说明*
+
+- 参数： value 数值.
+- 返回值: 数值.
+
+> 示例:
+
+```
+```
+
+---
+
+* **FPow**
+> 返回 value 的 pow
+
+> *函数原型*
+```
+FPow(value );
+```
+> *说明*
+
+- 参数： value 数值.
+- 返回值: 数值.
+
+> 示例:
+
+```
+```
+
 
 ## 市场信息
 
